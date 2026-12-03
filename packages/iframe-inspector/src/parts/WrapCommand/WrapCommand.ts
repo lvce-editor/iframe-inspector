@@ -3,8 +3,8 @@ import * as IframeInspectorStates from '../IframeInspectorViewStates/IframeInspe
 
 export const wrapCommand = IframeInspectorStates.wrapSerialCommand
 
-export const wrapUidCommand = (fn: (uid: number, ...args: readonly any[]) => void): ReturnType<typeof wrapCommand> => {
-  return wrapCommand((state: IframeInspectorState, ...args: readonly any[]) => {
+export const wrapUidCommand = <Args extends readonly unknown[]>(fn: (uid: number, ...args: Args) => void): ReturnType<typeof wrapCommand> => {
+  return wrapCommand((state: IframeInspectorState, ...args: Args) => {
     const { uid } = state
     fn(uid, ...args)
     return IframeInspectorStates.get(uid).newState

@@ -1,13 +1,14 @@
 import type { IframeInspectorState } from '../IframeInspectorState/IframeInspectorState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as States from '../IframeInspectorViewStates/IframeInspectorViewStates.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const queueRender = (
   uid: number,
-  commands: readonly any[],
+  commands: readonly RenderCommand[],
   oldState: IframeInspectorState,
   renderedState: IframeInspectorState,
-): readonly any[] | Promise<readonly any[]> => {
+): readonly RenderCommand[] | Promise<readonly RenderCommand[]> => {
   States.set(uid, renderedState, renderedState)
   if (!RendererProcess.isConnected() || commands.length === 0) {
     return commands
@@ -15,19 +16,19 @@ export const queueRender = (
   return queueDirect(uid, commands, oldState, renderedState)
 }
 
-const isWorkerCommand = (command: readonly any[]): boolean =>
+const isWorkerCommand = (command: RenderCommand): boolean =>
   ['Viewlet.setFocusContext', 'Viewlet.setAdditionalFocus', 'Viewlet.unsetAdditionalFocus'].includes(command[0])
 
 const queueDirect = async (
   uid: number,
-  commands: readonly any[],
+  commands: readonly RenderCommand[],
   oldState: IframeInspectorState,
   renderedState: IframeInspectorState,
-): Promise<readonly any[]> => {
+): Promise<readonly RenderCommand[]> => {
   const workerCommands = commands.filter(isWorkerCommand)
   const processCommands = commands.filter((command) => !isWorkerCommand(command))
   try {
-    const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, [...processCommands, ['Viewlet.setUid', uid, uid]])
+    const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, [...processCommands, ['Viewlet.setUid', uid, uid]])
     return [...workerCommands, ['Viewlet.commitPending', uid, transactionId]]
   } catch (error) {
     const current = States.get(uid)

@@ -2,7 +2,7 @@ import type { Message } from '../Message/Message.ts'
 import type { SelectedMessageKeyValuePair, SelectedMessageViewModel } from '../SelectedMessageViewModel/SelectedMessageViewModel.ts'
 import * as IsExpandable from '../IsExpandable/IsExpandable.ts'
 
-const createPairs = (value: any, parentPath: string, depth: number, expandedPaths: readonly string[]): SelectedMessageKeyValuePair[] => {
+const createPairs = (value: object, parentPath: string, depth: number, expandedPaths: readonly string[]): SelectedMessageKeyValuePair[] => {
   const pairs: SelectedMessageKeyValuePair[] = []
   const entries = Object.entries(value)
 

@@ -5,7 +5,7 @@ export interface SelectedMessageKeyValuePair {
   readonly key: string
   readonly path: string
   readonly stringifiedValue: string
-  readonly value: any
+  readonly value: unknown
 }
 
 export interface SelectedMessageViewModel {

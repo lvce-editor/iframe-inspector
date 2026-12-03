@@ -471,8 +471,7 @@ export const tokenizeJson = (input: string): readonly Token[] => {
 
   while (index < input.length) {
     const part = input.slice(index)
-    const token = getToken(state, part)
-    const { nextState, stackPop, stackPush, text, token: tokenType } = token
+    const { nextState, stackPop, stackPush, text, token: tokenType } = getToken(state, part)
     if (stackPop) {
       const previousState = stack.pop()
       if (previousState === undefined) {

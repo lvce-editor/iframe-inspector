@@ -10,8 +10,8 @@ export const isConnected = (): boolean => {
   return connected
 }
 
-export const invoke = (method: string, ...params: readonly unknown[]): Promise<any> => {
-  return RendererProcessRegistry.invoke(method, ...params)
+export const invoke = <Result = unknown>(method: string, ...params: readonly unknown[]): Promise<Result> => {
+  return RendererProcessRegistry.invoke(method, ...params) as Promise<Result>
 }
 
 export const set = (rpc: Rpc): void => {

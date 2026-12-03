@@ -1,26 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
-
-type TestContext = Readonly<{
-  Command: any
-  expect: any
-  Extension: any
-  FileSystem: any
-  Locator: any
-  Main: any
-  WebView: any
-}>
+type TestContext = ReadonlyTestContext<'Command' | 'expect' | 'Extension' | 'FileSystem' | 'Locator' | 'Main' | 'WebView'>
 
 export const name = 'select-item-complex'
 
-export const test: Test = async ({
-  Command,
-  expect,
-  Extension,
-  FileSystem,
-  Locator,
-  Main,
-  WebView,
-}: TestContext) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
   // arrange
   await Command.execute('Main.closeAllEditors')
   await Command.execute('Developer.openIframeInspector')

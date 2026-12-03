@@ -1,7 +1,12 @@
 import type { IframeInspectorState } from '../IframeInspectorState/IframeInspectorState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as GetRenderer from '../GetRenderer/GetRenderer.ts'
 
-export const applyRender = (oldState: IframeInspectorState, newState: IframeInspectorState, diffResult: readonly number[]): readonly any[] => {
+export const applyRender = (
+  oldState: IframeInspectorState,
+  newState: IframeInspectorState,
+  diffResult: readonly number[],
+): readonly RenderCommand[] => {
   const commands = []
   for (const item of diffResult) {
     const fn = GetRenderer.getRenderer(item)

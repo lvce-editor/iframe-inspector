@@ -1,3 +1,3 @@
-export const isExpandable = (value: any): boolean => {
-  return value !== null && (typeof value === 'object' || Array.isArray(value))
+export const isExpandable = (value: unknown): value is object => {
+  return value !== null && typeof value === 'object'
 }
