@@ -2,7 +2,6 @@ import type { SelectedMessageKeyValuePair } from '../SelectedMessageViewModel/Se
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.ts'
-import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 const expandIconNode: VirtualDomNode = {
   childCount: 1,
@@ -22,6 +21,8 @@ const valueNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const separatorNode: VirtualDomNode = { childCount: 0, text: ': ', type: VirtualDomElements.Text }
+
 export const getKeyValuePairVirtualDom = (pair: SelectedMessageKeyValuePair): readonly VirtualDomNode[] => {
   const nodes: VirtualDomNode[] = [
     {
@@ -33,16 +34,14 @@ export const getKeyValuePairVirtualDom = (pair: SelectedMessageKeyValuePair): re
   ]
 
   if (pair.isExpandable) {
-    nodes.push(expandIconNode, text(pair.isExpanded ? '▼' : '▶'))
+    nodes.push(expandIconNode, { childCount: 0, text: pair.isExpanded ? '▼' : '▶', type: VirtualDomElements.Text })
   }
 
-  nodes.push(
-    keyNode,
-    text(pair.key),
-    text(': '),
-    valueNode,
-    text(pair.stringifiedValue),
-  )
+  nodes.push(keyNode, { childCount: 0, text: pair.key, type: VirtualDomElements.Text }, separatorNode, valueNode, {
+    childCount: 0,
+    text: pair.stringifiedValue,
+    type: VirtualDomElements.Text,
+  })
 
   return nodes
 }

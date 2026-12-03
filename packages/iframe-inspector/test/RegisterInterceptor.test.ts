@@ -3,13 +3,11 @@ import * as RegisterInterceptor from '../src/parts/RegisterInterceptor/RegisterI
 import * as ParentRpc from '../src/parts/RendererWorker/RendererWorker.ts'
 
 const mockRpc = {
-  // @ts-ignore
-  invoke: jest.fn().mockResolvedValue(undefined),
-  // @ts-ignore
-  invokeAndTransfer: jest.fn().mockResolvedValue(undefined),
-} as any
+  invoke: jest.fn<(...args: readonly unknown[]) => Promise<undefined>>().mockResolvedValue(undefined),
+  invokeAndTransfer: jest.fn<(...args: readonly unknown[]) => Promise<undefined>>().mockResolvedValue(undefined),
+}
 
-ParentRpc.set(mockRpc)
+ParentRpc.set(mockRpc as unknown as Parameters<typeof ParentRpc.set>[0])
 
 beforeEach(() => {
   jest.resetAllMocks()

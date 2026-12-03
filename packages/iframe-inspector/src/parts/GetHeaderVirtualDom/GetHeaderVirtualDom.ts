@@ -1,7 +1,7 @@
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as UiStrings from '../UiStrings/UiStrings.ts'
 import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.ts'
-import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 const headerDom: readonly VirtualDomNode[] = [
   {
@@ -19,13 +19,13 @@ const headerDom: readonly VirtualDomNode[] = [
     className: ClassNames.TableCell,
     type: VirtualDomElements.Th,
   },
-  text('Data'),
+  { childCount: 0, text: UiStrings.Data, type: VirtualDomElements.Text },
   {
     childCount: 1,
     className: ClassNames.TableCell,
     type: VirtualDomElements.Th,
   },
-  text('Length'),
+  { childCount: 0, text: UiStrings.Length, type: VirtualDomElements.Text },
 ]
 
 export const getHeaderVirtualDom = (): readonly VirtualDomNode[] => {

@@ -1,18 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
-
-type TestContext = Readonly<{
-  About: any
-  expect: any
-  Locator: any
-}>
+type TestContext = ReadonlyTestContext<'About' | 'expect' | 'Locator'>
 
 export const name = 'about.open'
 
-export const test: Test = async ({
-  About,
-  expect,
-  Locator,
-}: TestContext) => {
+export const test: Test = async ({ About, expect, Locator }: TestContext) => {
   // act
   await About.show()
 

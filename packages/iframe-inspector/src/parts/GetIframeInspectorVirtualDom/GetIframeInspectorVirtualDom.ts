@@ -8,6 +8,8 @@ import * as GetTableWrapperVirtualDom from '../GetTableWrapperVirtualDom/GetTabl
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.ts'
 
+const iFrameInspectorClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.IFrameInspector)
+
 export const getIframeInspectorVirtualDom = (
   messages: readonly MessageViewModel[],
   selectedModel: SelectedMessageViewModel,
@@ -18,7 +20,7 @@ export const getIframeInspectorVirtualDom = (
   return [
     {
       childCount: hasMessages ? 4 : 2,
-      className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.IFrameInspector),
+      className: iFrameInspectorClassName,
       type: VirtualDomElements.Div,
     },
     ...GetFilterVirtualDom.getFilterVirtualDom(),

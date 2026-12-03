@@ -286,7 +286,7 @@ test('handles scientific notation', () => {
 })
 
 test('handles unicode characters in strings', () => {
-  const tokens = tokenizeJson('{"unicode": "Hello \u{41}\u{42}\u{43}"}')
+  const tokens = tokenizeJson('{"unicode": "Hello ABC"}')
   expect(tokens).toEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
@@ -295,7 +295,7 @@ test('handles unicode characters in strings', () => {
     { tokenText: ':', tokenType: TokenType.Punctuation },
     { tokenText: ' ', tokenType: TokenType.Whitespace },
     { tokenText: '"', tokenType: TokenType.Punctuation },
-    { tokenText: 'Hello \u{41}\u{42}\u{43}', tokenType: TokenType.JsonPropertyValueString },
+    { tokenText: 'Hello ABC', tokenType: TokenType.JsonPropertyValueString },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: '}', tokenType: TokenType.Punctuation },
   ])
