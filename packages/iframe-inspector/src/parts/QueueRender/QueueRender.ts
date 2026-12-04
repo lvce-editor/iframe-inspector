@@ -1,7 +1,7 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { IframeInspectorState } from '../IframeInspectorState/IframeInspectorState.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as States from '../IframeInspectorViewStates/IframeInspectorViewStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const queueRender = (
   uid: number,
@@ -28,7 +28,7 @@ const queueDirect = async (
   const workerCommands = commands.filter(isWorkerCommand)
   const processCommands = commands.filter((command) => !isWorkerCommand(command))
   try {
-    const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, [...processCommands, ['Viewlet.setUid', uid, uid]])
+    const transactionId: number = await RendererProcess.invoke('Viewlet.queueCommands', uid, [...processCommands, ['Viewlet.setUid', uid, uid]])
     return [...workerCommands, ['Viewlet.commitPending', uid, transactionId]]
   } catch (error) {
     const current = States.get(uid)

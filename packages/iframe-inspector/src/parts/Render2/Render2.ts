@@ -1,9 +1,9 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
 import * as IframeInspectorViewStates from '../IframeInspectorViewStates/IframeInspectorViewStates.ts'
 import { queueRender } from '../QueueRender/QueueRender.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] | Promise<readonly RenderCommand[]> => {
   const pendingDiffs = [...new Set([...diffResult, ...Diff2.diff2(uid)])]
