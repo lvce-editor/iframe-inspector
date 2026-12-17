@@ -5,7 +5,9 @@ export const name = 'select-item'
 
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
   // arrange
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Developer.openIframeInspector')
   await Extension.addWebExtension(new URL(`../fixtures/basic-webview`, import.meta.url).href)
   const tmpDir = await FileSystem.getTmpDir()
@@ -20,7 +22,9 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(body).toHaveText('124')
 
   // arrange
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Developer.openIframeInspector')
 
   const messages = Locator('.TableRow')
@@ -29,6 +33,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const firstMessage = messages.nth(1)
   await expect(firstMessage).toHaveText('{"jsonrpc":"2.0","method":"ready","params":[]}46')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('IframeInspector.selectIndex', 0)
 
   const content = Locator('.IframeInspectorSelectedContent')

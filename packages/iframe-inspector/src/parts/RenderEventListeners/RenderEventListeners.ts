@@ -48,6 +48,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       name: DomEventListeners.HandleFilterInput,
       params: ['handleFilterInput', 'event.target.value'],
     },
+    // eslint-disable-next-line virtual-dom/require-event-listener-options -- the inspector applies deltaY to its own scroll position and prevents the native wheel default; a passive listener would make preventDefault a no-op
     {
       name: DomEventListeners.HandleWheel,
       params: ['handleWheel', 'event.deltaY'],

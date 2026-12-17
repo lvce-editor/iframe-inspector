@@ -29,9 +29,5 @@ export const getTableWrapperVirtualDom = (messages: readonly MessageViewModel[],
     return GetNoMessagesFoundVirtualDom.getNoMessagesFoundVirtualDom()
   }
 
-  return [
-    parentNode,
-    gridNode,
-    ...GetTableVirtualDom.getTableVirtualDom(messages, columnWidths),
-  ]
+  return [parentNode, gridNode, ...GetTableVirtualDom.getTableVirtualDom(messages, columnWidths)]
 }

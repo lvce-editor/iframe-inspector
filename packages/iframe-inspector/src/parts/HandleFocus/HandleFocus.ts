@@ -10,6 +10,7 @@ export const handleFocus = async (newState: IframeInspectorState, inputName: str
     return newState
   }
   const updatedState: IframeInspectorState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleFocus runs through wrapSerialCommand, so no other command updates this view's state while setFocus is pending
     ...newState,
     focusId: FocusId.Input,
     isFocused: true,

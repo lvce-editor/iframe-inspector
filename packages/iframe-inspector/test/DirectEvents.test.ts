@@ -47,6 +47,7 @@ test('serializes mutations, recovers from command failure and ignores disposed w
     'IframeInspector.last': States.wrapSerialCommand((state) => ({ ...state, testValue: 'last' })),
     'IframeInspector.wait': States.wrapSerialCommand(async (state) => {
       await promise
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the test deliberately returns the captured state after awaiting to check that serial commands do not interleave
       return { ...state, testValue: 'first' }
     }),
   })
