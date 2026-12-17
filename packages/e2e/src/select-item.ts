@@ -3,10 +3,12 @@ type TestContext = ReadonlyTestContext<'Command' | 'expect' | 'Extension' | 'Fil
 
 export const name = 'select-item'
 
-export const test: Test = async ({ Developer, expect, Extension, FileSystem, IframeInspector, Locator, Main, WebView }: TestContext) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
   // arrange
-  await Main.closeAllEditors()
-  await Developer.openIframeInspector()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Developer.openIframeInspector')
   await Extension.addWebExtension(new URL(`../fixtures/basic-webview`, import.meta.url).href)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, `a`)
@@ -20,8 +22,10 @@ export const test: Test = async ({ Developer, expect, Extension, FileSystem, Ifr
   await expect(body).toHaveText('124')
 
   // arrange
-  await Main.closeAllEditors()
-  await Developer.openIframeInspector()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Developer.openIframeInspector')
 
   const messages = Locator('.TableRow')
   await expect(messages).toHaveCount(6)
@@ -29,7 +33,8 @@ export const test: Test = async ({ Developer, expect, Extension, FileSystem, Ifr
   const firstMessage = messages.nth(1)
   await expect(firstMessage).toHaveText('{"jsonrpc":"2.0","method":"ready","params":[]}46')
 
-  await IframeInspector.selectIndex(0)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('IframeInspector.selectIndex', 0)
 
   const content = Locator('.IframeInspectorSelectedContent')
   await expect(content).toHaveText(`jsonrpc: "2.0"method: "ready"▶params: []`)

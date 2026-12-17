@@ -3,10 +3,12 @@ type TestContext = ReadonlyTestContext<'Command' | 'expect' | 'Extension' | 'Fil
 
 export const name = 'basic-webview'
 
-export const test: Test = async ({ Developer, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
   // arrange
-  await Main.closeAllEditors()
-  await Developer.openIframeInspector()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Developer.openIframeInspector')
   await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, `a`)
@@ -20,8 +22,10 @@ export const test: Test = async ({ Developer, expect, Extension, FileSystem, Loc
   await expect(body).toHaveText('124')
 
   // arrange
-  await Main.closeAllEditors()
-  await Developer.openIframeInspector()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Main.closeAllEditors')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Developer.openIframeInspector')
 
   const messages = Locator('.TableRow')
   await expect(messages).toHaveCount(6)
