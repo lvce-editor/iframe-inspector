@@ -3,10 +3,10 @@ type TestContext = ReadonlyTestContext<'Command' | 'expect' | 'Extension' | 'Fil
 
 export const name = 'basic-webview'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
+export const test: Test = async ({ Developer, expect, Extension, FileSystem, Locator, Main, WebView }: TestContext) => {
   // arrange
-  await Command.execute('Main.closeAllEditors')
-  await Command.execute('Developer.openIframeInspector')
+  await Main.closeAllEditors()
+  await Developer.openIframeInspector()
   await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, `a`)
@@ -20,8 +20,8 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(body).toHaveText('124')
 
   // arrange
-  await Command.execute('Main.closeAllEditors')
-  await Command.execute('Developer.openIframeInspector')
+  await Main.closeAllEditors()
+  await Developer.openIframeInspector()
 
   const messages = Locator('.TableRow')
   await expect(messages).toHaveCount(6)
