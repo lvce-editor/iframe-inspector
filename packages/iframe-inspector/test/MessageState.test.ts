@@ -6,7 +6,7 @@ beforeEach(() => {
 })
 
 test('getMessages - empty', () => {
-  expect(MessageState.getMessages()).toEqual([])
+  expect(MessageState.getMessages()).toStrictEqual([])
 })
 
 test('addMessage', () => {
@@ -15,7 +15,7 @@ test('addMessage', () => {
     params: ['a', 'b'],
   }
   MessageState.addMessage(message)
-  expect(MessageState.getMessages()).toEqual([message])
+  expect(MessageState.getMessages()).toStrictEqual([message])
 })
 
 test('addMessage - multiple messages', () => {
@@ -29,5 +29,5 @@ test('addMessage - multiple messages', () => {
   }
   MessageState.addMessage(message1)
   MessageState.addMessage(message2)
-  expect(MessageState.getMessages()).toEqual([message1, message2])
+  expect(MessageState.getMessages()).toStrictEqual([message1, message2])
 })

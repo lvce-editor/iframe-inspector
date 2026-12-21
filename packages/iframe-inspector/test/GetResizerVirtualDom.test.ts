@@ -4,7 +4,7 @@ import * as GetResizerVirtualDom from '../src/parts/GetResizerVirtualDom/GetResi
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getResizerVirtualDom', () => {
-  expect(GetResizerVirtualDom.getResizerVirtualDom()).toEqual([
+  expect(GetResizerVirtualDom.getResizerVirtualDom()).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.IframeInspectorResizer,

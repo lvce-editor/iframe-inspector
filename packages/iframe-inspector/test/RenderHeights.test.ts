@@ -17,5 +17,5 @@ test('renderHeights', () => {
     messageVersion: 1,
   }
 
-  expect(RenderHeights.renderHeights(oldState, newState)).toEqual(['Viewlet.setMessagesHeight', 200])
+  expect(RenderHeights.renderHeights(oldState, newState)).toStrictEqual(['Viewlet.setMessagesHeight', 200])
 })

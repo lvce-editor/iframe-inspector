@@ -26,7 +26,7 @@ test('getMessageVirtualDom - not selected', () => {
       { tokenText: '}', tokenType: TokenType.Punctuation },
     ],
   }
-  expect(getMessageVirtualDom(message)).toEqual([
+  expect(getMessageVirtualDom(message)).toStrictEqual([
     {
       childCount: 2,
       className: 'TableRow TableRowOdd',
@@ -222,7 +222,7 @@ test('getMessageVirtualDom - selected', () => {
       { tokenText: '}', tokenType: TokenType.Punctuation },
     ],
   }
-  expect(getMessageVirtualDom(message)).toEqual([
+  expect(getMessageVirtualDom(message)).toStrictEqual([
     {
       childCount: 2,
       className: 'TableRow TableRowSelected TableRowOdd',
@@ -418,7 +418,7 @@ test('getMessageVirtualDom - long message', () => {
       { tokenText: `"${longString}...`, tokenType: TokenType.JsonPropertyValueString },
     ],
   }
-  expect(getMessageVirtualDom(message)).toEqual([
+  expect(getMessageVirtualDom(message)).toStrictEqual([
     {
       childCount: 2,
       className: 'TableRow TableRowOdd',

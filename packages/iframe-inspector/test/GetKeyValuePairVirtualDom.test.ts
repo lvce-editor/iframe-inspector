@@ -16,7 +16,7 @@ test('GetKeyValuePairVirtualDom - empty object', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(6)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '0px',
@@ -36,33 +36,33 @@ test('GetKeyValuePairVirtualDom - simple key-value pairs', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(6)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '0px',
     type: VirtualDomElements.Li,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IframeInspectorSelectedContentKey,
     type: VirtualDomElements.Span,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: 'id',
     type: VirtualDomElements.Text,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: ': ',
     type: VirtualDomElements.Text,
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IframeInspectorSelectedContentValue,
     type: VirtualDomElements.Span,
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 0,
     text: '"test-id"',
     type: VirtualDomElements.Text,
@@ -84,18 +84,18 @@ test('GetKeyValuePairVirtualDom - expandable collapsed item', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(8)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '0px',
     type: VirtualDomElements.Li,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IframeInspectorExpandIcon,
     type: VirtualDomElements.Span,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: '▶',
     type: VirtualDomElements.Text,
@@ -117,18 +117,18 @@ test('GetKeyValuePairVirtualDom - expandable expanded item', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(8)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '0px',
     type: VirtualDomElements.Li,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IframeInspectorExpandIcon,
     type: VirtualDomElements.Span,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: '▼',
     type: VirtualDomElements.Text,
@@ -147,13 +147,13 @@ test('GetKeyValuePairVirtualDom - array values', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(8)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '20px',
     type: VirtualDomElements.Li,
   })
-  expect(result[7]).toEqual({
+  expect(result[7]).toStrictEqual({
     childCount: 0,
     text: '[...]',
     type: VirtualDomElements.Text,
@@ -172,7 +172,7 @@ test('GetKeyValuePairVirtualDom - with depth', () => {
   }
   const result = GetKeyValuePairVirtualDom.getKeyValuePairVirtualDom(pair)
   expect(result).toHaveLength(8)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: ClassNames.IframeInspectorSelectedContentItem,
     paddingLeft: '40px',

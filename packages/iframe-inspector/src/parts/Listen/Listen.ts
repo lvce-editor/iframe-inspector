@@ -1,10 +1,10 @@
 import { WebWorkerRpcClient } from '@lvce-editor/rpc'
 import * as CommandMap from '../CommandMap/CommandMap.ts'
-import * as IframeInspectorStates from '../IframeInspectorViewStates/IframeInspectorViewStates.ts'
+import * as IframeInspectorViewStates from '../IframeInspectorViewStates/IframeInspectorViewStates.ts'
 import * as ParentRpc from '../RendererWorker/RendererWorker.ts'
 
 export const listen = async (): Promise<void> => {
-  IframeInspectorStates.registerCommands(CommandMap.commandMap)
+  IframeInspectorViewStates.registerCommands(CommandMap.commandMap)
   const rpc = await WebWorkerRpcClient.create({
     commandMap: CommandMap.commandMap,
   })

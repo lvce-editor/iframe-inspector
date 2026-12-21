@@ -4,5 +4,5 @@ import * as HandleBlur from '../src/parts/HandleBlur/HandleBlur.ts'
 
 test('handleBlur', () => {
   const state = createDefaultState()
-  expect(HandleBlur.handleBlur(state)).toEqual(state)
+  expect(HandleBlur.handleBlur(state)).toStrictEqual(state)
 })
