@@ -6,7 +6,7 @@ test('returns all messages when filter text is empty', () => {
     { id: 1, method: 'test1', params: [] },
     { id: 2, method: 'test2', params: [] },
   ]
-  expect(getFilteredMessages(messages, '')).toEqual(messages)
+  expect(getFilteredMessages(messages, '')).toStrictEqual(messages)
 })
 
 test('returns filtered messages when filter text matches', () => {
@@ -14,5 +14,5 @@ test('returns filtered messages when filter text matches', () => {
     { id: 1, method: 'test1', params: [] },
     { id: 2, method: 'hello', params: [] },
   ]
-  expect(getFilteredMessages(messages, 'test')).toEqual([{ id: 1, method: 'test1', params: [] }])
+  expect(getFilteredMessages(messages, 'test')).toStrictEqual([{ id: 1, method: 'test1', params: [] }])
 })

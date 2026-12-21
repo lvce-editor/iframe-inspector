@@ -12,7 +12,7 @@ test('CreateSelectedMessageViewModel - empty message', () => {
   const selectedIndex = 0
   const expandedPaths: string[] = []
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     pairs: [
       {
         depth: 0,
@@ -57,7 +57,7 @@ test('CreateSelectedMessageViewModel - message with additional properties', () =
   const expandedPaths: string[] = []
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
   expect(result.pairs).toHaveLength(4)
-  expect(result.pairs[3]).toEqual({
+  expect(result.pairs[3]).toStrictEqual({
     depth: 0,
     isExpandable: false,
     isExpanded: false,
@@ -92,7 +92,7 @@ test('CreateSelectedMessageViewModel - nested objects', () => {
   const expandedPaths: string[] = []
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
   expect(result.pairs).toHaveLength(4)
-  expect(result.pairs.find((pair) => pair.key === 'data')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'data')).toStrictEqual({
     depth: 0,
     isExpandable: true,
     isExpanded: false,
@@ -127,7 +127,7 @@ test('CreateSelectedMessageViewModel - expanded nested objects', () => {
   const expandedPaths = ['data']
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
   expect(result.pairs).toHaveLength(5)
-  expect(result.pairs.find((pair) => pair.key === 'data')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'data')).toStrictEqual({
     depth: 0,
     isExpandable: true,
     isExpanded: true,
@@ -136,7 +136,7 @@ test('CreateSelectedMessageViewModel - expanded nested objects', () => {
     stringifiedValue: '{}',
     value: message.data,
   })
-  expect(result.pairs.find((pair) => pair.key === 'user')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'user')).toStrictEqual({
     depth: 1,
     isExpandable: true,
     isExpanded: false,
@@ -159,7 +159,7 @@ test('CreateSelectedMessageViewModel - array values', () => {
   const expandedPaths: string[] = []
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
   expect(result.pairs).toHaveLength(4)
-  expect(result.pairs.find((pair) => pair.key === 'items')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'items')).toStrictEqual({
     depth: 0,
     isExpandable: true,
     isExpanded: false,
@@ -200,7 +200,7 @@ test('CreateSelectedMessageViewModel - mixed types', () => {
   expect(result.pairs).toHaveLength(8)
 
   // Check additional values
-  expect(result.pairs.find((pair) => pair.key === 'count')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'count')).toStrictEqual({
     depth: 0,
     isExpandable: false,
     isExpanded: false,
@@ -210,7 +210,7 @@ test('CreateSelectedMessageViewModel - mixed types', () => {
     value: 42,
   })
 
-  expect(result.pairs.find((pair) => pair.key === 'active')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'active')).toStrictEqual({
     depth: 0,
     isExpandable: false,
     isExpanded: false,
@@ -220,7 +220,7 @@ test('CreateSelectedMessageViewModel - mixed types', () => {
     value: true,
   })
 
-  expect(result.pairs.find((pair) => pair.key === 'data')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'data')).toStrictEqual({
     depth: 0,
     isExpandable: false,
     isExpanded: false,
@@ -230,7 +230,7 @@ test('CreateSelectedMessageViewModel - mixed types', () => {
     value: null,
   })
 
-  expect(result.pairs.find((pair) => pair.key === 'items')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'items')).toStrictEqual({
     depth: 0,
     isExpandable: true,
     isExpanded: false,
@@ -240,7 +240,7 @@ test('CreateSelectedMessageViewModel - mixed types', () => {
     value: message.items,
   })
 
-  expect(result.pairs.find((pair) => pair.key === 'config')).toEqual({
+  expect(result.pairs.find((pair) => pair.key === 'config')).toStrictEqual({
     depth: 0,
     isExpandable: true,
     isExpanded: false,
@@ -256,7 +256,7 @@ test('CreateSelectedMessageViewModel - no selection', () => {
   const selectedIndex = -1
   const expandedPaths: string[] = []
   const result = CreateSelectedMessageViewModel.createSelectedMessageViewModel(messages, selectedIndex, expandedPaths)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     pairs: [],
   })
 })

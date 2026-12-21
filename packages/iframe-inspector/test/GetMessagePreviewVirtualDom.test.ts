@@ -21,7 +21,7 @@ test('getMessageVirtualDom - not selected', () => {
     { tokenText: ']', tokenType: TokenType.Punctuation },
     { tokenText: '}', tokenType: TokenType.Punctuation },
   ]
-  expect(getMessagePreviewVirtualDom(messageTokens)).toEqual([
+  expect(getMessagePreviewVirtualDom(messageTokens)).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',
@@ -192,7 +192,7 @@ test('getMessageVirtualDom - selected', () => {
     { tokenText: ']', tokenType: TokenType.Punctuation },
     { tokenText: '}', tokenType: TokenType.Punctuation },
   ]
-  expect(getMessagePreviewVirtualDom(messageTokens)).toEqual([
+  expect(getMessagePreviewVirtualDom(messageTokens)).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',
@@ -363,7 +363,7 @@ test('getMessageVirtualDom - long message', () => {
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: `"${longString}...`, tokenType: TokenType.JsonPropertyValueString },
   ]
-  expect(getMessagePreviewVirtualDom(messageTokens)).toEqual([
+  expect(getMessagePreviewVirtualDom(messageTokens)).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

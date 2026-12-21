@@ -21,7 +21,7 @@ test('getTableVirtualDom', () => {
   ]
 
   const columnWidths = ['auto', '50px']
-  expect(GetTableVirtualDom.getTableVirtualDom(mockMessages, columnWidths)).toEqual([
+  expect(GetTableVirtualDom.getTableVirtualDom(mockMessages, columnWidths)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.Table,

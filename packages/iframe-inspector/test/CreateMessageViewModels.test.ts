@@ -4,7 +4,7 @@ import * as TokenType from '../src/parts/TokenType/TokenType.ts'
 
 test('createMessageViewModel - empty', () => {
   const isFocused = false
-  expect(CreateMessageViewModels.createMessageViewModels([], -1, 100, '', isFocused)).toEqual([])
+  expect(CreateMessageViewModels.createMessageViewModels([], -1, 100, '', isFocused)).toStrictEqual([])
 })
 
 test('createMessageViewModel - single message not selected', () => {
@@ -14,7 +14,7 @@ test('createMessageViewModel - single message not selected', () => {
     params: [],
   }
   const isFocused = false
-  expect(CreateMessageViewModels.createMessageViewModels([message], -1, 100, '', isFocused)).toEqual([
+  expect(CreateMessageViewModels.createMessageViewModels([message], -1, 100, '', isFocused)).toStrictEqual([
     {
       isEven: true,
       isSelected: false,
@@ -54,7 +54,7 @@ test('createMessageViewModel - single message selected', () => {
     params: [],
   }
   const isFocused = true
-  expect(CreateMessageViewModels.createMessageViewModels([message], 0, 100, '', isFocused)).toEqual([
+  expect(CreateMessageViewModels.createMessageViewModels([message], 0, 100, '', isFocused)).toStrictEqual([
     {
       isEven: true,
       isSelected: true,
@@ -101,7 +101,7 @@ test('createMessageViewModel - multiple messages', () => {
     },
   ]
   const isFocused = false
-  expect(CreateMessageViewModels.createMessageViewModels(messages, 1, 100, '', isFocused)).toEqual([
+  expect(CreateMessageViewModels.createMessageViewModels(messages, 1, 100, '', isFocused)).toStrictEqual([
     {
       isEven: true,
       isSelected: false,

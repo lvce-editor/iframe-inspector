@@ -3,7 +3,7 @@ import * as GetHeaderVirtualDom from '../src/parts/GetHeaderVirtualDom/GetHeader
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getHeaderVirtualDom', () => {
-  expect(GetHeaderVirtualDom.getHeaderVirtualDom()).toEqual([
+  expect(GetHeaderVirtualDom.getHeaderVirtualDom()).toStrictEqual([
     {
       childCount: 1,
       className: 'TableHead',

@@ -4,7 +4,7 @@ import * as TokenType from '../src/parts/TokenType/TokenType.ts'
 
 test('tokenize empty object', () => {
   const tokens = tokenizeJson('{}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '}', tokenType: TokenType.Punctuation },
   ])
@@ -12,7 +12,7 @@ test('tokenize empty object', () => {
 
 test('tokenize object with string property', () => {
   const tokens = tokenizeJson('{"name": "value"}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'name', tokenType: TokenType.JsonPropertyName },
@@ -28,7 +28,7 @@ test('tokenize object with string property', () => {
 
 test('tokenize object with boolean property', () => {
   const tokens = tokenizeJson('{"active": true}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'active', tokenType: TokenType.JsonPropertyName },
@@ -42,7 +42,7 @@ test('tokenize object with boolean property', () => {
 
 test('tokenize object with numeric property', () => {
   const tokens = tokenizeJson('{"count": 42}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'count', tokenType: TokenType.JsonPropertyName },
@@ -56,7 +56,7 @@ test('tokenize object with numeric property', () => {
 
 test('tokenize object with multiple properties', () => {
   const tokens = tokenizeJson('{"name": "value", "count": 42}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'name', tokenType: TokenType.JsonPropertyName },
@@ -80,7 +80,7 @@ test('tokenize object with multiple properties', () => {
 
 test('tokenize array', () => {
   const tokens = tokenizeJson('["item1", "item2"]')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'item1', tokenType: TokenType.JsonPropertyValueString },
@@ -96,7 +96,7 @@ test('tokenize array', () => {
 
 test('tokenize nested object', () => {
   const tokens = tokenizeJson('{"nested": {"key": "value"}}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'nested', tokenType: TokenType.JsonPropertyName },
@@ -119,7 +119,7 @@ test('tokenize nested object', () => {
 
 test('tokenize object with boolean and null values', () => {
   const tokens = tokenizeJson('{"bool": true, "null": null}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'bool', tokenType: TokenType.JsonPropertyName },
@@ -141,7 +141,7 @@ test('tokenize object with boolean and null values', () => {
 
 test('tokenize array with mixed values', () => {
   const tokens = tokenizeJson('["string", 42, true, null, {"key": "value"}]')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'string', tokenType: TokenType.JsonPropertyValueString },
@@ -173,7 +173,7 @@ test('tokenize array with mixed values', () => {
 
 test('handles escaped characters in strings', () => {
   const tokens = tokenizeJson(String.raw`{"escaped": "\"quotes\" and \n newline"}`)
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'escaped', tokenType: TokenType.JsonPropertyName },
@@ -194,7 +194,7 @@ test('handles escaped characters in strings', () => {
 
 test('handles whitespace', () => {
   const tokens = tokenizeJson('{  "key"  :  "value"  }')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '  ', tokenType: TokenType.Whitespace },
     { tokenText: '"', tokenType: TokenType.Punctuation },
@@ -213,7 +213,7 @@ test('handles whitespace', () => {
 
 test('handles empty array', () => {
   const tokens = tokenizeJson('[]')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: ']', tokenType: TokenType.Punctuation },
   ])
@@ -221,7 +221,7 @@ test('handles empty array', () => {
 
 test('handles nested arrays', () => {
   const tokens = tokenizeJson('[[1, 2], [3, 4]]')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: '[', tokenType: TokenType.Punctuation },
     { tokenText: '1', tokenType: TokenType.Numeric },
@@ -243,7 +243,7 @@ test('handles nested arrays', () => {
 
 test('handles negative numbers', () => {
   const tokens = tokenizeJson('{"negative": -42, "negativeFloat": -3.14}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'negative', tokenType: TokenType.JsonPropertyName },
@@ -265,7 +265,7 @@ test('handles negative numbers', () => {
 
 test('handles scientific notation', () => {
   const tokens = tokenizeJson('{"scientific": 1.23e+4, "negativeScientific": -1.23e-4}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'scientific', tokenType: TokenType.JsonPropertyName },
@@ -287,7 +287,7 @@ test('handles scientific notation', () => {
 
 test('handles unicode characters in strings', () => {
   const tokens = tokenizeJson('{"unicode": "Hello ABC"}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'unicode', tokenType: TokenType.JsonPropertyName },
@@ -303,7 +303,7 @@ test('handles unicode characters in strings', () => {
 
 test('handles empty strings', () => {
   const tokens = tokenizeJson('{"empty": "", "spaces": "   "}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'empty', tokenType: TokenType.JsonPropertyName },
@@ -328,7 +328,7 @@ test('handles empty strings', () => {
 
 test('handles special characters in property names', () => {
   const tokens = tokenizeJson('{"$id": "123", "user-name": "john", "user.name": "doe"}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: '$id', tokenType: TokenType.JsonPropertyName },
@@ -364,7 +364,7 @@ test('handles special characters in property names', () => {
 
 test('handles deeply nested structures', () => {
   const tokens = tokenizeJson('{"level1": {"level2": {"level3": {"value": "deep"}}}}')
-  expect(tokens).toEqual([
+  expect(tokens).toStrictEqual([
     { tokenText: '{', tokenType: TokenType.Punctuation },
     { tokenText: '"', tokenType: TokenType.Punctuation },
     { tokenText: 'level1', tokenType: TokenType.JsonPropertyName },
