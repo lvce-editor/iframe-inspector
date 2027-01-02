@@ -16,6 +16,7 @@
   "devDependencies": {
     "@lvce-editor/extension-host-sub-worker": "^3.14.0",
     "@lvce-editor/test-with-playwright": "^4.0.0",
+    "@lvce-editor/test-worker-types": "npm:@lvce-editor/test-worker@17.38.1",
     "@playwright/test": "1.60.0"
   }
 }

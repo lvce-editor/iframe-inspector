@@ -8,7 +8,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Main.closeAllEditors')
   await Command.execute('Developer.openIframeInspector')
-  await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
+  await using _extension = await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, `a`)
 

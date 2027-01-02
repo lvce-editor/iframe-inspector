@@ -12,7 +12,7 @@
     "packages/e2e": {
       "entry": ["src/**/*.ts"],
       "project": ["src/**/*.ts"],
-      "ignoreDependencies": ["@lvce-editor/extension-host-sub-worker"]
+      "ignoreDependencies": ["@lvce-editor/extension-host-sub-worker", "@lvce-editor/test-worker-types"]
     },
     "packages/iframe-inspector": {
       "entry": ["src/iframeInspectorWorkerMain.ts", "test/**/*.test.ts"],
