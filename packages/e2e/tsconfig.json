@@ -7,6 +7,9 @@
     "module": "esnext",
     "types": [],
     "moduleResolution": "node",
+    "paths": {
+      "@lvce-editor/test-worker": ["../../node_modules/@lvce-editor/test-worker-types/dist/api.d.ts"]
+    },
     "rootDir": ".",
     "allowJs": true,
     "skipLibCheck": true,
